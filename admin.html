@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة المشرف - مدينتي النظيفة</title>
+    <link rel="stylesheet" href="css/style.css?v=14">
+    <link rel="stylesheet" href="css/loader.css?v=1">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+    <!-- Premium Loader -->
+    <div id="loader" class="loader-wrapper">
+        <div class="loader-content">
+            <div class="loader-logo"><i class="fas fa-city"></i></div>
+            <div class="loader-text">مشرف المدينة</div>
+            <div class="loader-bar">
+                <div class="loader-progress"></div>
+            </div>
+        </div>
+    </div>
+
+    <nav class="navbar">
+        <div class="container nav-content">
+            <a href="admin.html" class="logo">
+                <i class="fas fa-city"></i> مشرف المدينة
+            </a>
+            <div class="nav-links">
+                <button id="logout-btn" class="btn btn-secondary">تسجيل الخروج</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container" style="margin-top: 40px; margin-bottom: 80px;">
+        <div class="dashboard-header">
+            <h2>جميع البلاغات</h2>
+            <div class="filter-controls">
+                <button class="btn btn-secondary filter-btn active" data-filter="all">الكل</button>
+                <button class="btn btn-secondary filter-btn" data-filter="pending">قيد الانتظار</button>
+                <button class="btn btn-secondary filter-btn" data-filter="completed">مكتمل</button>
+            </div>
+        </div>
+
+        <!-- Unified Card Grid View -->
+        <div id="admin-reports-container" class="report-grid">
+            <div class="report-card"
+                style="display: flex; justify-content: center; align-items: center; padding: 40px; background: transparent; box-shadow: none; grid-column: 1/-1;">
+                <p style="color: var(--text-light);">جاري تحميل البلاغات...</p>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="js/auth.js"></script>
+    <script type="module" src="js/admin.js"></script>
+</body>
+
+</html>

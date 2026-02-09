@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اختيار الدور - مدينتي النظيفة</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .role-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            gap: 20px;
+            padding: 20px;
+        }
+
+        .role-card {
+            background: white;
+            padding: 30px;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
+            text-align: center;
+            width: 100%;
+            max-width: 300px;
+            cursor: pointer;
+            transition: transform 0.3s, border-color 0.3s;
+            border: 2px solid transparent;
+        }
+
+        .role-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary-color);
+        }
+
+        .role-icon {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+
+        .role-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .role-desc {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="role-container">
+        <h1 style="color: var(--primary-color);">مرحباً بك!</h1>
+        <p style="color: var(--text-color);">من فضلك اختر نوع الحساب للمتابعة</p>
+
+        <div class="role-actions" style="display: flex; gap: 20px; flex-wrap: wrap; justify-content: center;">
+            <div class="role-card" onclick="selectRole('citizen')">
+                <i class="fas fa-user role-icon"></i>
+                <div class="role-title">مواطن</div>
+                <div class="role-desc">أريد الإبلاغ عن القمامة والمساهمة في نظافة المدينة.</div>
+            </div>
+
+            <div class="role-card" onclick="selectRole('cleaner')">
+                <i class="fas fa-broom role-icon"></i>
+                <div class="role-title">عامل نظافة</div>
+                <div class="role-desc">أريد استلام المهام توثيق وإنجاز أعمال التنظيف.</div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        import { auth, db } from './js/firebase-config.js';
+        import { doc, updateDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+        import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+
+        let currentUser = null;
+
+        onAuthStateChanged(auth, (user) => {
+            if (user) {
+                currentUser = user;
+            } else {
+                window.location.href = 'login.html';
+            }
+        });
+
+        window.selectRole = async (role) => {
+            if (!currentUser) return;
+
+            try {
+                const userRef = doc(db, "users", currentUser.uid);
+                await updateDoc(userRef, {
+                    role: role
+                });
+
+                if (role === 'citizen') {
+                    window.location.href = 'dashboard.html';
+                } else if (role === 'cleaner') {
+                    window.location.href = 'cleaner_dashboard.html';
+                }
+            } catch (error) {
+                console.error("Error updating role:", error);
+                alert("حدث خطأ أثناء حفظ الدور.");
+            }
+        };
+    </script>
+</body>
+
+</html>

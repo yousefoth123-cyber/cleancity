@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تطبيق مدينتي النظيفة - حافظ على نظافة مدينتك</title>
+    <link rel="stylesheet" href="css/style.css?v=14">
+    <link rel="stylesheet" href="css/loader.css?v=1">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+    <!-- Premium Loader -->
+    <div id="loader" class="loader-wrapper">
+        <div class="loader-content">
+            <div class="loader-logo"><i class="fas fa-leaf"></i></div>
+            <div class="loader-text">مدينتي النظيفة</div>
+            <div class="loader-bar">
+                <div class="loader-progress"></div>
+            </div>
+        </div>
+    </div>
+
+    <nav class="navbar">
+        <div class="container nav-content">
+            <a href="index.html" class="logo">
+                <i class="fas fa-leaf"></i> Clean city
+            </a>
+            <div class="nav-links">
+                <a href="login.html" class="btn btn-secondary">تسجيل الدخول</a>
+                <a href="signup.html" class="btn">إنشاء حساب</a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero" style="padding: 120px 0; background: transparent; position: relative; overflow: hidden;">
+        <div class="container hero-content" style="text-align: center; position: relative; z-index: 2;">
+            <div
+                style="display: inline-flex; align-items: center; gap: 10px; background: var(--primary-soft); color: var(--primary); padding: 8px 16px; border-radius: 30px; font-size: 0.9rem; font-weight: 700; margin-bottom: 30px; animation: fadeUp 0.8s ease-out;">
+                <i class="fas fa-sparkles"></i> مبادرة مدينة نظيفة وجميلة
+            </div>
+            <h1
+                style="font-size: clamp(2.5rem, 8vw, 4.5rem); margin-bottom: 25px; animation: fadeUp 1s ease-out 0.1s both;">
+                اجعل مدينتك أنظف،<br><span style="color: var(--primary);">بصورة واحدة.</span></h1>
+            <p
+                style="max-width: 700px; margin: 0 auto 40px; color: var(--text-muted); font-size: 1.2rem; animation: fadeUp 1s ease-out 0.2s both;">
+                شارك في الحفاظ على جمال مجتمعك. التقط صورة للنفايات، أرسل بلاغاً، ودع الباقي علينا. انضم لآلاف المواطنين
+                الذين يصنعون الفرق اليوم.</p>
+            <div class="hero-buttons"
+                style="display: flex; gap: 20px; justify-content: center; animation: fadeUp 1s ease-out 0.3s both;">
+                <a href="signup.html" class="btn btn-primary-glow" style="padding: 18px 45px; font-size: 1.1rem;">بداية
+                    جديدة <i class="fas fa-arrow-left" style="margin-right: 8px;"></i></a>
+                <a href="login.html" class="btn btn-secondary" style="padding: 18px 45px; font-size: 1.1rem;">دخول
+                    الأعضاء</a>
+            </div>
+        </div>
+        <!-- Decorative Background Element -->
+        <div
+            style="position: absolute; top: -10%; right: -5%; width: 40%; height: 60%; background: radial-gradient(circle, hsla(var(--p-h), var(--p-s), var(--p-l), 0.15) 0%, transparent 70%); border-radius: 50%; filter: blur(60px); z-index: 1;">
+        </div>
+    </section>
+
+    <!-- Simple Auth Check Redirect -->
+    <script type="module">
+        import { auth } from './js/firebase-config.js';
+        import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+
+        onAuthStateChanged(auth, (user) => {
+            if (user) {
+                window.location.href = 'dashboard.html';
+            }
+        });
+
+        // Hide Loader
+        window.addEventListener('load', () => {
+            const loader = document.getElementById('loader');
+            if (loader) {
+                setTimeout(() => {
+                    loader.classList.add('hidden');
+                }, 800);
+            }
+        });
+    </script>
+</body>
+
+</html>

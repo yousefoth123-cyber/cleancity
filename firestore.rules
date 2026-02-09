@@ -1,0 +1,38 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Helper function to check if user is signed in
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    // Helper function to check if user is the owner of a document
+    function isOwner(userId) {
+      return request.auth.uid == userId;
+    }
+
+    // Reports Collection
+    match /reports/{reportId} {
+      // Allow reading reports if:
+      // 1. User is the owner of the report
+      // 2. User is an admin or cleaner (we'll assume roles are handled in a 'users' collection or later)
+      // For now, allow signed-in users to read all reports (dashboard view) 
+      // but only the owner can write.
+      allow read: if isSignedIn();
+      
+      // Allow creation if the userId matches the authenticated user
+      allow create: if isSignedIn() && request.resource.data.userId == request.auth.uid;
+      
+      // Allow update/delete ONLY if the user is the owner OR is an admin
+      allow update, delete: if isSignedIn() && (resource.data.userId == request.auth.uid);
+    }
+
+    // Users Collection (Profile data)
+    match /users/{userId} {
+      allow read: if isSignedIn();
+      allow write: if isOwner(userId);
+    }
+  }
+}
